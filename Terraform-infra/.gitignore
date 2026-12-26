@@ -1,0 +1,21 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# AWS credentials and SSH keys
+.aws/
+*.pem
+*.key
+
+# Kubernetes credentials
+.kube/
+kubeconfig
+admin.conf
+super-admin.conf
+
+# Operating system
+.DS_Store

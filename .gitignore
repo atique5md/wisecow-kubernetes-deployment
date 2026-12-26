@@ -8,3 +8,11 @@ tls/
 # Kubernetes secrets
 *.secret.yaml
 EOF
+
+
+Terraform-infra/.terraform.lock.hcl
+Terraform-infra/.terraform
+Terraform-infra/.tfstate
+Terraform-infra/.tfstate.
+Terraform-infra/.tfvars
+Terraform-infra/.tfvars.example
