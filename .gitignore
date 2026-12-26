@@ -1,0 +1,10 @@
+cd ~/wisecow-project
+
+cat > .gitignore <<'EOF'
+# TLS certificates and private keys
+tls/
+*.key
+
+# Kubernetes secrets
+*.secret.yaml
+EOF
