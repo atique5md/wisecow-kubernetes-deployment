@@ -1,5 +1,4 @@
-
-name: Wisecow CI - Build and Push Docker Image
+name: Wisecow CI/CD Pipeline
 
 on:
   push:
@@ -7,9 +6,12 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build-and-push:
-    name: Build and Push
+    name: Build and Push Docker Image
     runs-on: ubuntu-latest
 
     steps:
@@ -34,3 +36,29 @@ jobs:
             atique55md/wisecow:latest
             atique55md/wisecow:${{ github.sha }}
 
+  deploy:
+    name: Deploy to Kubernetes
+    needs: build-and-push
+    runs-on: self-hosted
+    if: github.ref == 'refs/heads/main'
+
+    env:
+      KUBECONFIG: /home/actions-runner/.kube/config
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Update Kubernetes deployment
+        run: |
+          kubectl set image deployment/wisecow-deployment \
+            wisecow=atique55md/wisecow:${GITHUB_SHA} \
+            -n wisecow
+
+      - name: Wait for deployment rollout
+        run: |
+          kubectl rollout status deployment/wisecow-deployment \
+            -n wisecow --timeout=180s
+
+      - name: Verify deployment
+        run: kubectl get pods -n wisecow -o wide
